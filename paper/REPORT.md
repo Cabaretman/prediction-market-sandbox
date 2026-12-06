@@ -1,22 +1,22 @@
 # Paper watcher: pre-match favourites at 95-97c
 
-_Updated 2026-12-06 07:51 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
+_Updated 2026-12-06 16:54 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
 
 | | |
 |---|---|
-| Entries logged | 5 (1 open) |
-| Settled | 4: **4 won / 0 lost** |
-| Win rate vs avg price | 100.0% vs 96.0% |
-| Paper P&L | **$20.47** on $527.04 staked (+3.88%) |
-| P&L per contract | +3.73c (backtest: about +2c) |
+| Entries logged | 5 (0 open) |
+| Settled | 5: **5 won / 0 lost** |
+| Win rate vs avg price | 100.0% vs 96.4% |
+| Paper P&L | **$24.27** on $726.96 staked (+3.34%) |
+| P&L per contract | +3.22c (backtest: about +2c) |
 | Median size offered at the ask | 793 contracts |
-| Pre-match favourite snapshots (>=80c) logged | 27 |
+| Pre-match favourite snapshots (>=80c) logged | 29 |
 
 ## Recent entries
 
 | time (UTC) | match | player | ask | size at ask | contracts | result | P&L |
 |---|---|---|---|---|---|---|---|
-| 12-06 07:51 | KXATPCHALLENGERMATCH-26DEC06PURDAL | Max Purcell | 0.98 | 1,015 | 204 | open |  |
+| 12-06 07:51 | KXATPCHALLENGERMATCH-26DEC06PURDAL | Max Purcell | 0.98 | 1,015 | 204 | won | $3.80 |
 | 12-02 16:38 | KXITFMATCH-26DEC02WEISHA | Oscar Weightman | 0.96 | 18 | 17 | won | $0.63 |
 | 11-30 12:20 | KXATPCHALLENGERMATCH-26NOV30PALMOL | Oskari Paldanius | 0.96 | 116 | 116 | won | $4.32 |
 | 11-29 12:39 | KXATPCHALLENGERMATCH-26NOV29SHAAGA | Egor Agafonov | 0.96 | 793 | 208 | won | $7.76 |
