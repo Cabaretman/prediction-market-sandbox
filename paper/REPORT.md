@@ -1,23 +1,23 @@
 # Paper watcher: pre-match favourites at 95-97c
 
-_Updated 2026-12-07 04:15 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
+_Updated 2026-12-07 15:46 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
 
 | | |
 |---|---|
-| Entries logged | 7 (2 open) |
-| Settled | 5: **5 won / 0 lost** |
+| Entries logged | 7 (0 open) |
+| Settled | 7: **7 won / 0 lost** |
 | Win rate vs avg price | 100.0% vs 96.4% |
-| Paper P&L | **$24.27** on $726.96 staked (+3.34%) |
-| P&L per contract | +3.22c (backtest: about +2c) |
+| Paper P&L | **$37.79** on $1,126.46 staked (+3.35%) |
+| P&L per contract | +3.24c (backtest: about +2c) |
 | Median size offered at the ask | 793 contracts |
-| Pre-match favourite snapshots (>=80c) logged | 34 |
+| Pre-match favourite snapshots (>=80c) logged | 37 |
 
 ## Recent entries
 
 | time (UTC) | match | player | ask | size at ask | contracts | result | P&L |
 |---|---|---|---|---|---|---|---|
-| 12-07 04:15 | KXATPCHALLENGERMATCH-26DEC06PURDEL | Max Purcell | 0.96 | 1,706 | 208 | open |  |
-| 12-07 04:15 | KXITFMATCH-26DEC06TAKZOU | Yua Taka | 0.97 | 433 | 206 | open |  |
+| 12-07 04:15 | KXATPCHALLENGERMATCH-26DEC06PURDEL | Max Purcell | 0.96 | 1,706 | 208 | won | $7.76 |
+| 12-07 04:15 | KXITFMATCH-26DEC06TAKZOU | Yua Taka | 0.97 | 433 | 206 | won | $5.76 |
 | 12-06 07:51 | KXATPCHALLENGERMATCH-26DEC06PURDAL | Max Purcell | 0.98 | 1,015 | 204 | won | $3.80 |
 | 12-02 16:38 | KXITFMATCH-26DEC02WEISHA | Oscar Weightman | 0.96 | 18 | 17 | won | $0.63 |
 | 11-30 12:20 | KXATPCHALLENGERMATCH-26NOV30PALMOL | Oskari Paldanius | 0.96 | 116 | 116 | won | $4.32 |
