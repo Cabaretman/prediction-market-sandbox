@@ -1,22 +1,23 @@
 # Paper watcher: pre-match favourites at 95-97c
 
-_Updated 2026-12-09 01:50 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
+_Updated 2026-12-09 14:30 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
 
 | | |
 |---|---|
-| Entries logged | 8 (1 open) |
-| Settled | 7: **7 won / 0 lost** |
-| Win rate vs avg price | 100.0% vs 96.4% |
-| Paper P&L | **$37.79** on $1,126.46 staked (+3.35%) |
-| P&L per contract | +3.24c (backtest: about +2c) |
-| Median size offered at the ask | 793 contracts |
-| Pre-match favourite snapshots (>=80c) logged | 53 |
+| Entries logged | 9 (1 open) |
+| Settled | 8: **8 won / 0 lost** |
+| Win rate vs avg price | 100.0% vs 96.5% |
+| Paper P&L | **$43.55** on $1,326.28 staked (+3.28%) |
+| P&L per contract | +3.17c (backtest: about +2c) |
+| Median size offered at the ask | 690 contracts |
+| Pre-match favourite snapshots (>=80c) logged | 59 |
 
 ## Recent entries
 
 | time (UTC) | match | player | ask | size at ask | contracts | result | P&L |
 |---|---|---|---|---|---|---|---|
-| 12-09 01:50 | KXITFMATCH-26DEC08WEBTHA | Arthur Weber | 0.97 | 598 | 206 | open |  |
+| 12-09 14:30 | KXITFMATCH-26DEC09LOPTRU | Noah Lopez | 0.97 | 690 | 206 | open |  |
+| 12-09 01:50 | KXITFMATCH-26DEC08WEBTHA | Arthur Weber | 0.97 | 598 | 206 | won | $5.76 |
 | 12-07 04:15 | KXATPCHALLENGERMATCH-26DEC06PURDEL | Max Purcell | 0.96 | 1,706 | 208 | won | $7.76 |
 | 12-07 04:15 | KXITFMATCH-26DEC06TAKZOU | Yua Taka | 0.97 | 433 | 206 | won | $5.76 |
 | 12-06 07:51 | KXATPCHALLENGERMATCH-26DEC06PURDAL | Max Purcell | 0.98 | 1,015 | 204 | won | $3.80 |
