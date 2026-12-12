@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where can I quit</title>
+<meta name="claude:search" content="A calculator and world map showing how many years your savings would last if you stopped working in 236 cities across 91 countries, in US dollars. Enter savings, age, household and lifestyle, then compare cities or country averages, with cost breakdowns, climate, air quality, safety, healthcare and car costs. A retirement runway or FIRE planner, styled like a white annual report with vermilion accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f3eeeb);--mute:light-dark(#5e5a58,#a99f9a);
+--rule:light-dark(#e4e1df,#2e2522);--land:light-dark(#e9e7e5,#2a211e);--landsel:light-dark(#cfcac7,#4a3b35);
+--acc:#ff4a1c;--acc-ink:#111111;--field:light-dark(#f4f2f1,#1d1613);
+--s0:light-dark(#ffd9cc,#5a2414);--s1:light-dark(#ffa385,#9a3418);--s2:light-dark(#ff6a3d,#e0481c);--s3:light-dark(#e03a0e,#ff7a50);--s4:light-dark(#8f1f04,#ffc2ad);
+--head:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:22px;margin-bottom:12px}
+p{margin:0 0 12px}
+a{color:inherit}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+nav.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:16px;padding-bottom:0}
+nav.top b{font-family:var(--head);font-size:22px;font-weight:800}
+nav.top a{font-size:15px}
+.lede{font-size:18px;max-width:60ch;margin-top:10px}
+
+/* hero */
+.hero{display:grid;gap:clamp(20px,3vw,40px);margin-top:24px}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,310px) minmax(0,1fr)}}
+form{display:grid;gap:14px;align-content:start}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+label span.mute{font-weight:400}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=number],input[type=search],select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--field)}
+input:focus-visible,select:focus-visible,button:focus-visible,tr:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--field);cursor:pointer;padding:0 6px;font-size:15px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true],.tools .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.check input{width:20px;height:20px;accent-color:var(--acc)}
+details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:14px}
+details.more[open]{display:grid;gap:14px}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);border-radius:4px;cursor:pointer;font-weight:600}
+.btn.solid{background:var(--ink);color:var(--bg)}
+
+.where{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.where h2{font-size:clamp(36px,5.5vw,52px)}
+.where label{min-width:240px;flex:0 1 320px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin-top:18px;border-top:1px solid var(--rule)}
+.fig{padding:14px 16px}
+.fig b{display:block;font-family:var(--head);font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1}
+.fig span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.fig .k{font-size:14px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.fig.big{background:var(--acc);color:var(--acc-ink);padding-left:16px}
+.fig.big span,.fig.big .k{color:var(--acc-ink)}
+
+.map{position:relative;margin-top:18px}
+.map svg{display:block;width:100%;height:auto}
+.map path{fill:var(--land);stroke:var(--bg);stroke-width:.5}
+.map path.sel{fill:var(--landsel)}
+.map circle{stroke:var(--bg);stroke-width:1;cursor:pointer}
+.map circle.on{stroke:var(--ink);stroke-width:2.5}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:6px 9px;border-radius:4px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));display:none;z-index:2}
+.lg{display:flex;flex-wrap:wrap;width:100%}
+.lg>div{flex:1 1 0;min-width:56px}
+.lg i{display:block;height:12px;margin-right:2px}
+.lg span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+
+/* explorer */
+.alt{background:var(--field)}
+.bar-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px;align-items:end}
+.tools .seg{flex:0 0 auto}
+.tools .seg button{padding:0 18px;background:var(--bg)}
+.tools input,.tools select{background:var(--bg)}
+.tools label{flex:1 1 180px}
+.avgbar{display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;background:var(--ink);color:var(--bg);border-radius:4px}
+.avgbar.show{display:flex}
+.avgbar .btn{border-color:var(--bg);background:var(--ink);color:var(--bg)}
+.avgbar .btn.solid{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.scroll{overflow-x:auto;max-height:620px;overflow-y:auto;background:var(--bg);border:1px solid var(--rule);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font-size:13px;font-weight:600;color:var(--mute);position:sticky;top:0;background:var(--bg);z-index:1}
+th button{all:unset;cursor:pointer}
+th button:focus-visible{outline:3px solid var(--acc)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--field)}
+tbody tr.on{box-shadow:inset 4px 0 0 var(--acc)}
+td.yb{width:32%}
+.yb div{height:10px;border-radius:0 4px 4px 0;background:var(--acc)}
+td .sub{display:block;font-size:13px;color:var(--mute)}
+td.ck{width:44px}
+td.ck input{width:20px;height:20px;accent-color:var(--acc)}
+
+/* detail */
+.dgrid{display:grid;gap:clamp(24px,3vw,44px);margin-top:24px}
+@media(min-width:900px){.dgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dgrid section{border-top:3px solid var(--ink);padding-top:14px}
+.rows{display:grid;gap:8px}
+.r{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.r .t{height:14px;background:var(--rule);border-radius:0 4px 4px 0;overflow:hidden}
+.r .t i{display:block;height:100%;background:var(--acc)}
+.r .v{font-variant-numeric:tabular-nums;text-align:right;min-width:5em}
+.r.tot{border-top:1px solid var(--rule);padding-top:8px;font-weight:600}
+dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:0;font-size:15px}
+dt,dd{padding:7px 0;border-bottom:1px solid var(--rule);margin:0}
+dd{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;padding-left:12px}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+svg.clim{display:block;width:100%;height:190px}
+svg.clim text{font-size:12px;fill:var(--mute)}
+svg.clim rect.p{fill:var(--acc)}svg.clim rect.q{fill:var(--landsel)}
+.meter{margin:10px 0 4px}
+.meter .t{position:relative;height:14px;background:var(--rule);border-radius:0 4px 4px 0}
+.meter .t i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:0 4px 4px 0}
+.meter .t b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.meter .l{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}
+.clist{display:grid;gap:6px}
+.clist button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;min-height:32px}
+.clist button:focus-visible{outline:3px solid var(--acc)}
+.clist .t{height:10px;background:var(--acc);border-radius:0 4px 4px 0}
+
+.how{columns:2 340px;column-gap:48px}
+.how p{break-inside:avoid}
+footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid var(--rule)}
+textarea#copyout{width:100%;min-height:120px;font:14px/1.5 system-ui;display:none;margin-top:10px;background:var(--field);color:var(--ink);border:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 6px}td.yb{display:none}th.yb{display:none}.r{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<nav class="top band wrap"><b>Where can I quit</b><a href="#how">How it works</a></nav>
+
+<div class="band wrap" style="padding-top:20px">
+  <h1>How long would your savings last if you stopped working?</h1>
+  <p class="lede mute">236 cities in 91 countries, all in US dollars. Change the numbers, pick a city or a whole country, and compare.</p>
+
+  <div class="hero">
+    <form id="f" autocomplete="off">
+      <label>Investable savings (USD)<input id="sav" type="number" min="0" step="1000" inputmode="numeric"></label>
+      <div class="row2">
+        <label>Your age<input id="age" type="number" min="16" max="100"></label>
+        <label>Household size<input id="hh" type="number" min="1" max="8"></label>
+      </div>
+      <div><div style="font-size:14px;font-weight:500;margin-bottom:4px">Lifestyle</div>
+        <div class="seg" id="ls" role="group" aria-label="Lifestyle">
+          <button type="button" data-v="frugal">Frugal</button><button type="button" data-v="comfortable">Comfortable</button><button type="button" data-v="luxury">Luxury</button>
+        </div>
+      </div>
+      <label class="check"><input id="car" type="checkbox">Own a car</label>
+      <div class="row2">
+        <label>Annual return %<input id="ret" type="number" step="0.5"></label>
+        <label>Inflation %<input id="inf" type="number" step="0.5"></label>
+      </div>
+      <label>Plan through age<input id="to" type="number" min="17" max="110"></label>
+      <details class="more" id="mine">
+        <summary>Use my own spending</summary>
+        <label>What you spend now, per month (USD) <span class="mute">Leave blank to use typical costs</span><input id="spend" type="number" min="0" step="50"></label>
+        <label>Where you live now<select id="home"></select></label>
+      </details>
+    </form>
+
+    <div>
+      <div class="where">
+        <div><div class="mute" id="crumb"></div><h2 id="pname"></h2></div>
+        <label>Place<select id="pick"></select></label>
+      </div>
+      <div class="figs" id="figs"></div>
+      <div class="map" id="map">
+        <svg viewBox="__VB__" role="img" aria-label="World map of cities, shaded by how many years your savings would last"><g id="land"><!--LAND--></g><g id="dots"></g></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+      <div class="lg" id="lg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="band alt" id="list">
+  <div class="wrap">
+    <div class="bar-head"><h2 id="listh"></h2></div>
+    <div class="tools">
+      <div class="seg" id="mode" role="group" aria-label="Show"><button type="button" data-v="city">Cities</button><button type="button" data-v="country">Countries</button></div>
+      <label>Search<input id="q" type="search" placeholder="City or country"></label>
+      <label>Region<select id="reg"><option value="">All regions</option></select></label>
+    </div>
+    <div class="avgbar" id="avgbar"><span id="avgtxt"></span><button class="btn solid" type="button" id="avggo">Show their average</button><button class="btn" type="button" id="avgclr">Clear</button></div>
+    <p class="small mute" id="cnote">Tick countries to combine them into one average.</p>
+    <div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </div>
+</div>
+
+<div class="band wrap" id="detail">
+  <div class="mute" id="dcrumb"></div>
+  <h2 id="dname"></h2>
+  <p class="mute" id="dsub" style="margin-top:8px"></p>
+  <div class="dgrid">
+    <section><h3>What life costs</h3><div class="rows" id="costs"></div><p class="note" id="costnote"></p></section>
+    <section><h3>Life outside work</h3><svg class="clim" id="clim" role="img" aria-label="Estimated mean temperature by month"></svg><p class="small" id="pleasant"></p><div id="env"></div></section>
+    <section><h3>Healthcare</h3><dl id="health"></dl><p class="note" id="hnote"></p></section>
+    <section><h3>Getting around by car</h3><dl id="cardl"></dl><p class="note" id="carnote"></p></section>
+    <section><h3>The place</h3><dl id="about"></dl></section>
+    <section id="incl"><h3 id="inclh"></h3><div class="clist" id="clist"></div></section>
+  </div>
+</div>
+
+<div class="band alt" id="how">
+  <div class="wrap">
+    <h2 style="margin-bottom:20px">How it works</h2>
+    <div class="how">
+      <p><b>Monthly cost.</b> Each budget starts from a typical comfortable month for one person in New York: $650 for food and eating out, $300 for leisure, $300 for clothes, phone and other spending, $230 for utilities and internet, and a $130 transit pass. Each city scales these by its cost index excluding rent (New York = 100). Frugal multiplies them by 0.6 and luxury by 2.2. Each extra person adds 75% for food, leisure and other spending, and 80% for transport and health cover.</p>
+      <p><b>Rent.</b> Comfortable means one bedroom for one person, two for two, three for three or four, and four for five or more. Frugal uses one fewer bedroom outside the centre, about 28% cheaper. Luxury uses one more bedroom in the centre, 20% dearer. Two-bedroom rent is set at 45% of the way from one-bedroom to three-bedroom rent, and four-bedroom at 1.3 times three-bedroom rent.</p>
+      <p><b>Healthcare.</b> Each country has a typical monthly cost of health cover for an adult resident under 40: a mandatory premium, a voluntary contribution, or private cover where public care is limited. It rises with age: 0.8 times under 30, 1.3 times in your 40s, 1.8 times in your 50s and 2.4 times from 60. Frugal uses 0.8 times this cost and luxury 1.6 times. Who can join a public system depends on residency rules, so check them for any country you are considering.</p>
+      <p><b>Car.</b> With a car, transit drops to $30 a month and the budget adds depreciation at 12% of a new compact car's price a year, insurance, 80 litres of petrol a month (about 1,000 km), and parking and upkeep scaled by the city's cost index. Frugal assumes a used car at 60% of the price and luxury a car at 1.8 times.</p>
+      <p><b>Years of freedom.</b> Your savings earn the annual return and your spending rises with inflation, which gives a monthly real return. Spending in today's dollars comes out at the end of each month, with no other income, taxes or one-off costs. The money needed is the present value of those withdrawals through your planning age. Readiness is your savings divided by that amount. If the real return on your savings covers your spending, the money never runs out.</p>
+      <p><b>Your own spending.</b> If you enter what you spend now and where you live, that becomes your baseline, and every other place is scaled by its cost compared with your current city.</p>
+      <p><b>Country averages.</b> A country's figures are the simple average of its cities in this list, so they lean towards big, expensive cities. Combining several countries averages each country equally.</p>
+      <p><b>Climate.</b> Monthly temperatures are estimated from each city's coldest and warmest monthly means, so they show the shape of the year, not exact values. Pleasant months have an estimated mean between 15 and 26°C.</p>
+      <p><b>Data.</b> All figures are rounded, approximate values from 2024–25, compiled from public cost-of-living indices, WHO air quality and health workforce data, World Bank and UNDP indicators, and typical retail car and fuel prices. They are not live. Prices, exchange rates and visa rules change, so treat these figures as a starting point, not a quote.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="band wrap">
+  <button class="btn solid" type="button" id="copy">Copy summary</button>
+  <span class="small mute" id="copymsg">Your numbers are saved in this browser only.</span>
+  <textarea id="copyout" readonly aria-label="Summary text"></textarea>
+</footer>
+
+<script>
+{
+const D = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+const usdK = v => v >= 1e6 ? '$' + (v/1e6).toFixed(v >= 1e7 ? 0 : 1) + 'M' : v >= 1e4 ? '$' + Math.round(v/1e3) + 'k' : usd(v);
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ---- data model
+const CK = ['cc','name','num','region','hc','hcCost','life','docs','uhc','gas','car','ins','drive','hdi'];
+const VK = ['name','cc','lat','lon','pop','r1','r3','ci','pm','saf','tl','th','rain','x','y'];
+const C = {}; D.countries.forEach(a => { const o = {}; CK.forEach((k,i) => o[k] = a[i]); o.cities = []; C[o.cc] = o; });
+const cities = D.cities.map(a => { const o = {}; VK.forEach((k,i) => o[k] = a[i]); o.id = slug(o.name); C[o.cc].cities.push(o); return o; });
+const NUMV = ['pop','r1','r3','ci','pm','saf','tl','th','rain','lat'];
+const NUMC = ['hcCost','life','docs','uhc','gas','car','ins','hdi'];
+const mean = (arr, k) => arr.reduce((s,o) => s + o[k], 0) / arr.length;
+
+function cityPlace(v){ const c = C[v.cc]; return {kind:'city', id:v.id, name:v.name, crumb:c.region + ' / ' + c.name, c, v, list:null, ccs:[v.cc]}; }
+function countryPlace(cc){
+  const c = C[cc], v = {}; NUMV.forEach(k => v[k] = mean(c.cities, k)); v.pop = c.cities.reduce((s,o)=>s+o.pop,0);
+  return {kind:'country', id:'country-' + cc.toLowerCase(), name:c.name, crumb:c.region + (c.cities.length > 1 ? ' / average of ' + c.cities.length + ' cities' : ' / 1 city'), c, v, list:c.cities, ccs:[cc]};
+}
+function multiPlace(ccs){
+  const ps = ccs.map(countryPlace), v = {}, c = {name:'Selected countries', region:'Several regions', hc:'Varies by country', drive:'varies', cities:[]};
+  NUMV.forEach(k => v[k] = mean(ps.map(p => p.v), k)); v.pop = ps.reduce((s,p)=>s+p.v.pop,0);
+  NUMC.forEach(k => c[k] = mean(ps.map(p => p.c), k));
+  const names = ps.map(p => p.name);
+  return {kind:'multi', id:'', name:names.length > 3 ? names.slice(0,3).join(', ') + ' and ' + (names.length-3) + ' more' : names.join(', ').replace(/, ([^,]*)$/, ' and $1'), crumb:'Average of ' + ps.length + ' countries', c, v, list:ps, ccs};
+}
+function byId(id){
+  if (!id) return null;
+  if (id.startsWith('country-')) { const cc = id.slice(8).toUpperCase(); return C[cc] ? countryPlace(cc) : null; }
+  const v = cities.find(o => o.id === id); return v ? cityPlace(v) : null;
+}
+
+// ---- inputs
+const DEF = {sav:300000, age:35, hh:1, ls:'comfortable', car:false, ret:6, inf:3, to:90, spend:'', home:'new-york', sel:'lisbon', mode:'city'};
+let S = {...DEF};
+try { Object.assign(S, JSON.parse(localStorage.getItem('wciq.v1') || '{}')); } catch(e) {}
+const save = () => { try { localStorage.setItem('wciq.v1', JSON.stringify(S)); } catch(e) {} };
+const num = (v, d) => { const n = parseFloat(v); return isFinite(n) ? n : d; };
+
+// ---- model
+function beds(n, ls){ let b = n <= 1 ? 1 : n === 2 ? 2 : n <= 4 ? 3 : 4; if (ls === 'frugal') b--; if (ls === 'luxury') b++; return Math.min(4, Math.max(1, b)); }
+function rentFor(v, b, ls){
+  const r = b === 1 ? v.r1 : b === 2 ? v.r1 + (v.r3 - v.r1) * .45 : b === 3 ? v.r3 : v.r3 * 1.3;
+  return r * (ls === 'frugal' ? .72 : ls === 'luxury' ? 1.2 : 1);
+}
+function ageF(a){ return a < 30 ? .8 : a < 40 ? 1 : a < 50 ? 1.3 : a < 60 ? 1.8 : 2.4; }
+function carCost(p, ls){
+  const k = p.v.ci / 100, price = p.c.car * (ls === 'frugal' ? .6 : ls === 'luxury' ? 1.8 : 1);
+  const parts = {dep: price * .12 / 12, ins: p.c.ins / 12 * (ls === 'luxury' ? 1.5 : 1), fuel: 80 * p.c.gas, upkeep: 120 * k};
+  parts.total = parts.dep + parts.ins + parts.fuel + parts.upkeep; return parts;
+}
+function rawCost(p){
+  const n = Math.max(1, Math.round(num(S.hh,1))), ls = S.ls, k = p.v.ci / 100;
+  const L = ls === 'frugal' ? .6 : ls === 'luxury' ? 2.2 : 1, hh = 1 + .75 * (n - 1), per = 1 + .8 * (n - 1);
+  const b = beds(n, ls);
+  const transit = S.car ? 30 * k * per : 130 * k * per * (ls === 'luxury' ? 1.5 : 1);
+  const items = [
+    ['Rent', rentFor(p.v, b, ls)],
+    ['Food and dining', 650 * k * L * hh],
+    [S.car ? 'Car and transit' : 'Transport', transit + (S.car ? carCost(p, ls).total * (n > 2 ? 1.3 : 1) : 0)],
+    ['Utilities, internet', 230 * k * (.8 + .2 * b) * (ls === 'frugal' ? .85 : ls === 'luxury' ? 1.4 : 1)],
+    ['Health cover', p.c.hcCost * ageF(num(S.age,35)) * per * (ls === 'frugal' ? .8 : ls === 'luxury' ? 1.6 : 1)],
+    ['Leisure', 300 * k * L * hh],
+    ['Other', 300 * k * L * hh],
+  ];
+  return {items, total: items.reduce((s,i) => s + i[1], 0), beds:b, n};
+}
+let homeRatio = 1;
+function cost(p){
+  const r = rawCost(p);
+  if (homeRatio !== 1) { r.items = r.items.map(([l,v]) => [l, v * homeRatio]); r.total *= homeRatio; }
+  return r;
+}
+function fin(){
+  const r = num(S.ret,6)/100, i = num(S.inf,3)/100, rr = Math.pow((1+r)/(1+i), 1/12) - 1;
+  const age = num(S.age,35), N = Math.max(12, Math.round((num(S.to,90) - age) * 12));
+  return {rr, N, B: Math.max(0, num(S.sav,0)), age};
+}
+function years(B, M, F){
+  if (M <= 0) return Infinity;
+  const rr = F.rr;
+  if (Math.abs(rr) < 1e-9) return B / M / 12;
+  if (rr > 0 && B * rr >= M) return Infinity;
+  return -Math.log(1 - B * rr / M) / Math.log(1 + rr) / 12;
+}
+const need = (M, F) => Math.abs(F.rr) < 1e-9 ? M * F.N : M * (1 - Math.pow(1 + F.rr, -F.N)) / F.rr;
+const safe = F => Math.abs(F.rr) < 1e-9 ? F.B / F.N : F.B * F.rr / (1 - Math.pow(1 + F.rr, -F.N));
+const yfmt = y => !isFinite(y) ? 'Forever' : y >= 100 ? '100+' : y < 1 ? (y*12).toFixed(0) + ' mo' : y.toFixed(1);
+const bucket = y => !isFinite(y) || y >= 40 ? 4 : y >= 20 ? 3 : y >= 10 ? 2 : y >= 5 ? 1 : 0;
+const LG = ['Under 5 years','5–10','10–20','20–40','40+ or forever'];
+
+// ---- controls setup
+const regions = [...new Set(D.countries.map(c => c[3]))];
+$('#reg').insertAdjacentHTML('beforeend', regions.map(r => `<option>${esc(r)}</option>`).join(''));
+const ccSorted = Object.values(C).sort((a,b) => a.name.localeCompare(b.name));
+$('#pick').innerHTML = ccSorted.map(c => `<optgroup label="${esc(c.name)}">${c.cities.length > 1 ? `<option value="country-${c.cc.toLowerCase()}">${esc(c.name)}, average</option>` : ''}${c.cities.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')}</optgroup>`).join('');
+$('#home').innerHTML = ccSorted.map(c => `<optgroup label="${esc(c.name)}">${c.cities.map(v => `<option value="${v.id}">${esc(v.name)}</option>`).join('')}</optgroup>`).join('');
+$('#lg').innerHTML = LG.map((l,i) => `<div><i style="background:var(--s${i})"></i><span>${l}</span></div>`).join('');
+
+const fields = ['sav','age','hh','ret','inf','to','spend'];
+function toForm(){
+  fields.forEach(k => $('#'+k).value = S[k]);
+  $('#car').checked = !!S.car; $('#home').value = S.home;
+  if (S.spend) $('#mine').open = true;
+  document.querySelectorAll('#ls button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.ls));
+  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.mode));
+}
+let sel = null, multi = new Set(), sortK = 'y', sortDir = 1;
+
+// ---- render
+function render(){
+  const F = fin();
+  homeRatio = 1;
+  const sp = num(S.spend, 0), hp = byId(S.home);
+  if (sp > 0 && hp) homeRatio = sp / rawCost(hp).total;
+  const yrs = p => years(F.B, cost(p).total, F);
+  // map dots
+  const vy = cities.map(v => [v, yrs(cityPlace(v))]);
+  const selCity = sel.kind === 'city' ? sel.id : null;
+  $('#dots').innerHTML = vy.sort((a,b) => a[0].id === selCity ? 1 : b[0].id === selCity ? -1 : 0)
+    .map(([v,y]) => `<circle cx="${v.x}" cy="${v.y}" r="${v.id === selCity ? 6 : 4}" fill="var(--s${bucket(y)})" data-id="${v.id}" data-y="${y}" class="${v.id === selCity ? 'on' : ''}"/>`).join('');
+  const nums = new Set(sel.ccs.map(cc => C[cc].num));
+  document.querySelectorAll('#land path[data-n]').forEach(p => p.classList.toggle('sel', nums.has(p.dataset.n)));
+
+  // headline
+  const c = cost(sel), y = yrs(sel), nd = need(c.total, F), rd = F.B / nd, sf = safe(F);
+  $('#crumb').textContent = sel.crumb; $('#pname').textContent = sel.name;
+  if (sel.id) $('#pick').value = sel.id;
+  const endAge = isFinite(y) ? Math.floor(F.age + y) : null;
+  const who = c.n === 1 ? 'for one' : 'for ' + c.n + ' people';
+  $('#figs').innerHTML = [
+    ['big','Years of freedom', yfmt(y) + (isFinite(y) && y >= 1 && y < 100 ? ' yrs' : ''), isFinite(y) ? 'Money lasts to about age ' + endAge : 'Real returns cover your spending'],
+    ['','Ready for age ' + num(S.to,90), Math.round(rd * 100) + '%', usdK(nd) + ' needed'],
+    ['','Monthly cost', usd(c.total), S.ls + ', ' + who],
+    ['','You could spend', usd(sf), 'a month through age ' + num(S.to,90)],
+  ].map(([cl,k,b,s]) => `<div class="fig ${cl}"><p class="k">${k}</p><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+
+  renderList(F, yrs);
+  renderDetail(F, c, y, yrs);
+  save();
+}
+
+function renderList(F, yrs){
+  const q = slug($('#q').value), reg = $('#reg').value, isC = S.mode === 'country';
+  let rows = isC ? Object.values(C).map(c => countryPlace(c.cc)) : cities.map(cityPlace);
+  rows = rows.filter(p => (!reg || p.c.region === reg) && (!q || slug(p.name + ' ' + p.c.name).includes(q)));
+  rows.forEach(p => { p.cost = cost(p).total; p.y = yrs(p); });
+  const key = {y: p => isFinite(p.y) ? p.y : 1e9, cost: p => p.cost, name: p => p.name, saf: p => p.v.saf, pm: p => p.v.pm, life: p => p.c.life};
+  const f = key[sortK];
+  rows.sort((a,b) => { const A = f(a), B = f(b); if (A === B) return a.cost - b.cost; return (typeof A === 'string' ? A.localeCompare(B) : A - B) * (sortK === 'name' || sortK === 'cost' || sortK === 'pm' ? 1 : -1) * sortDir; });
+  const maxY = Math.max(1, ...rows.map(p => isFinite(p.y) ? Math.min(p.y, 60) : 60));
+  const best = rows.length ? [...rows].sort((a,b) => key.y(b) - key.y(a) || a.cost - b.cost)[0] : null;
+  $('#listh').textContent = best ? (isFinite(best.y) ? `Your savings go furthest in ${best.name}: ${yfmt(best.y)} years` : `In ${best.name}, your savings could last for good`) : 'No places match';
+  const th = (k,l,cl='') => `<th class="${cl}"><button type="button" data-s="${k}" aria-label="Sort by ${l}">${l}${sortK === k ? (sortDir === 1 ? ' ↓' : ' ↑') : ''}</button></th>`;
+  $('#tbl thead').innerHTML = `<tr>${isC ? '<th class="ck"><span class="mute">Avg</span></th>' : ''}${th('name','Place')}${th('cost','Per month','n')}${th('y','Years','n')}<th class="yb"></th>${th('saf','Safety','n')}${th('pm','PM2.5','n')}${th('life','Life exp.','n')}</tr>`;
+  $('#tbl tbody').innerHTML = rows.map(p => `<tr data-id="${p.id}" tabindex="0" class="${sel.id === p.id ? 'on' : ''}">${isC ? `<td class="ck"><input type="checkbox" aria-label="Include ${esc(p.name)} in average" data-cc="${p.c.cc}" ${multi.has(p.c.cc) ? 'checked' : ''}></td>` : ''}<td>${esc(p.name)}<span class="sub">${esc(isC ? p.c.region + (p.list.length > 1 ? ', ' + p.list.length + ' cities' : '') : p.c.name)}</span></td><td class="n">${usd(p.cost)}</td><td class="n"><b>${yfmt(p.y)}</b></td><td class="yb"><div style="width:${(isFinite(p.y) ? Math.min(p.y,60) : 60) / maxY * 100}%"></div></td><td class="n">${Math.round(p.v.saf)}</td><td class="n">${Math.round(p.v.pm)}</td><td class="n">${p.c.life.toFixed(1)}</td></tr>`).join('');
+  $('#cnote').style.display = isC ? '' : 'none';
+  $('#avgbar').classList.toggle('show', multi.size > 0 && isC);
+  $('#avgtxt').textContent = multi.size + (multi.size === 1 ? ' country ticked' : ' countries ticked');
+  $('#avggo').disabled = multi.size < 2; $('#avggo').style.opacity = multi.size < 2 ? .5 : 1;
+}
+
+function climRows(v){
+  const mid = (v.tl + v.th) / 2, amp = (v.th - v.tl) / 2, peak = v.lat >= 0 ? 6.5 : 0.5;
+  return MON.map((m,i) => mid + amp * Math.cos(2 * Math.PI * (i - peak) / 12));
+}
+function drawClim(){
+  const svg = $('#clim'); if (!sel) return;
+  const W = svg.clientWidth || 400, H = 190, T = climRows(sel.v);
+  const lo = Math.floor(Math.min(0, ...T) / 5) * 5, hi = Math.ceil(Math.max(...T) / 5) * 5 + 5;
+  const sy = t => 16 + (H - 40) * (1 - (t - lo) / (hi - lo)), bw = (W - 34) / 12;
+  let g = [lo, 0, hi].filter((t,i,a) => a.indexOf(t) === i).map(t => `<line x1="30" x2="${W}" y1="${sy(t)}" y2="${sy(t)}" stroke="var(--rule)"/><text x="0" y="${sy(t)+4}">${t}°</text>`).join('');
+  const tmin = T.indexOf(Math.min(...T)), tmax = T.indexOf(Math.max(...T));
+  g += T.map((t,i) => { const x = 34 + i * bw, y0 = sy(Math.max(t, lo)), b = sy(lo), p = t >= 15 && t <= 26;
+    return `<rect class="${p ? 'p' : 'q'}" x="${x+1}" y="${y0}" width="${bw-2}" height="${Math.max(1,b-y0)}" rx="2"><title>${MON[i]}: about ${Math.round(t)}°C</title></rect><text x="${x + bw/2}" y="${H-6}" text-anchor="middle">${MON[i][0]}</text>${i === tmin || i === tmax ? `<text x="${x + bw/2}" y="${y0 - 4}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${Math.round(t)}°</text>` : ''}`; }).join('');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
+  const pm = MON.filter((m,i) => T[i] >= 15 && T[i] <= 26);
+  $('#pleasant').innerHTML = `<b>Pleasant months:</b> ${pm.length === 12 ? 'all year' : pm.length ? esc(pm.join(', ')) : 'none, by this measure'}. Rain about ${Math.round(sel.v.rain).toLocaleString('en-US')} mm a year.`;
+}
+const climObs = new ResizeObserver(drawClim); climObs.observe($('#clim'));
+
+function meter(label, val, max, mark, markL, lo, hi, txt){
+  return `<div class="meter"><div style="display:flex;justify-content:space-between;font-size:15px"><span>${label}</span><b>${txt}</b></div><div class="t"><i style="width:${Math.min(100, val / max * 100)}%"></i>${mark != null ? `<b style="left:${mark / max * 100}%" title="${markL}"></b>` : ''}</div><div class="l mute"><span>${lo}</span><span>${hi}</span></div></div>`;
+}
+
+function renderDetail(F, c, y, yrs){
+  const p = sel, v = p.v, k = p.c;
+  $('#dcrumb').textContent = p.crumb; $('#dname').textContent = p.name;
+  const bedsTxt = c.beds + '-bedroom' + (S.ls === 'frugal' ? ' outside the centre' : ' in the centre');
+  $('#dsub').textContent = isFinite(y)
+    ? `With ${usdK(F.B)} and ${usd(c.total)} a month, your money lasts about ${yfmt(y)} years, to age ${Math.floor(F.age + y)}.`
+    : `With ${usdK(F.B)} and ${usd(c.total)} a month, real returns of ${(F.rr*1200).toFixed(1)}% a year cover your spending, so the money need never run out.`;
+  const mx = Math.max(...c.items.map(i => i[1]));
+  $('#costs').innerHTML = c.items.map(([l,val]) => `<div class="r"><span>${l === 'Rent' ? 'Rent, ' + c.beds + '-bed' : l}</span><div class="t"><i style="width:${val / mx * 100}%"></i></div><span class="v">${usd(val)}</span></div>`).join('') + `<div class="r tot"><span>Total</span><span></span><span class="v">${usd(c.total)}</span></div>`;
+  $('#costnote').textContent = `${S.ls[0].toUpperCase() + S.ls.slice(1)} budget for ${c.n === 1 ? 'one person' : c.n + ' people'}, ${bedsTxt}.` + (homeRatio !== 1 ? ` Scaled to your spending: ${Math.round(homeRatio * 100)}% of the typical cost where you live now.` : '') + (p.kind !== 'city' ? ' Averaged over the cities listed below.' : '');
+
+  $('#env').innerHTML =
+    meter('Air pollution (PM2.5)', v.pm, 100, 5, 'WHO guideline', '0', '100 µg/m³', Math.round(v.pm) + ' µg/m³') +
+    `<p class="note" style="margin-top:2px">The black line marks the WHO guideline of 5 µg/m³. ${v.pm <= 10 ? 'Clean air by world standards.' : v.pm <= 25 ? 'Moderate: two to five times the guideline.' : v.pm <= 50 ? 'Poor: high exposure most of the year.' : 'Very poor: a real long-term health risk.'}</p>` +
+    meter('Safety index', v.saf, 100, null, '', 'Less safe', 'Safer', Math.round(v.saf) + ' / 100');
+
+  const n = c.n, hc = c.items.find(i => i[0] === 'Health cover')[1];
+  $('#health').innerHTML = [
+    ['System', esc(k.hc)],
+    ['Your health cover', usd(hc) + ' a month'],
+    ['Life expectancy', k.life.toFixed(1) + ' years'],
+    ['Doctors per 1,000 people', k.docs.toFixed(1)],
+    ['Service coverage (WHO, 0–100)', Math.round(k.uhc)],
+    ['Human development index', k.hdi.toFixed(3)],
+  ].map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('#hnote').textContent = `Cover cost at age ${F.age}${n > 1 ? ' for ' + n + ' people' : ''}. ${k.uhc >= 80 ? 'Broad coverage of essential services.' : k.uhc >= 65 ? 'Good care in big cities; patchier elsewhere. Private cover is common.' : 'Public care is limited; most foreigners rely on private hospitals and insurance.'}`;
+
+  const cc = carCost(p, S.ls);
+  $('#cardl').innerHTML = [
+    ['Drives on the', esc(k.drive)],
+    ['Petrol', '$' + k.gas.toFixed(2) + ' a litre'],
+    ['New compact car', usd(k.car)],
+    ['Insurance', usd(k.ins) + ' a year'],
+    ['Monthly cost to own', usd(cc.total)],
+  ].map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('#carnote').textContent = `Depreciation ${usd(cc.dep)}, insurance ${usd(cc.ins)}, petrol for 1,000 km ${usd(cc.fuel)}, parking and upkeep ${usd(cc.upkeep)}. ` + (S.car ? 'Included in your budget.' : 'Not in your budget; tick “Own a car” to add it.');
+
+  $('#about').innerHTML = [
+    [p.kind === 'city' ? 'Metro population' : 'Combined metro population', v.pop >= 1 ? v.pop.toFixed(1) + ' million' : Math.round(v.pop * 1000) + ',000'],
+    ['1-bed flat, centre', usd(v.r1) + ' a month'],
+    ['3-bed flat, centre', usd(v.r3) + ' a month'],
+    ['Prices excluding rent', Math.round(v.ci) + '% of New York'],
+    ['Coldest and warmest month', Math.round(v.tl) + '° / ' + Math.round(v.th) + '°C'],
+    ['Region', esc(k.region)],
+  ].map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+
+  // included list
+  let list, head;
+  if (p.kind === 'city') { list = k.cities.filter(o => o.id !== p.id).map(cityPlace); head = list.length ? 'Elsewhere in ' + k.name : ''; if (list.length && k.cities.length > 1) list.unshift(countryPlace(k.cc)); }
+  else if (p.kind === 'country') { list = p.list.map(cityPlace); head = 'Cities in this average'; }
+  else { list = p.list; head = 'Countries in this average'; }
+  $('#incl').style.display = list && list.length ? '' : 'none';
+  $('#inclh').textContent = head;
+  if (list) {
+    const ys = list.map(q => yrs(q)), mY = Math.max(1, ...ys.map(y => isFinite(y) ? Math.min(y,60) : 60));
+    $('#clist').innerHTML = list.map((q,i) => `<button type="button" data-id="${q.id}"><span>${esc(q.kind === 'country' ? q.name + ' average' : q.name)}</span><div class="t" style="width:${(isFinite(ys[i]) ? Math.min(ys[i],60) : 60) / mY * 100}%"></div><span class="v">${yfmt(ys[i])}${isFinite(ys[i]) && ys[i] < 100 ? ' yrs' : ''}</span></button>`).join('');
+  }
+  drawClim();
+}
+
+// ---- selection & events
+function select(p, scroll){
+  if (!p) return; sel = p;
+  if (p.id) { S.sel = p.id; if (location.hash.slice(1) !== p.id) history.replaceState(null, '', '#' + p.id); }
+  render();
+  if (scroll) $('#detail').scrollIntoView();
+}
+function readForm(){
+  fields.forEach(k => S[k] = $('#'+k).value);
+  S.car = $('#car').checked; S.home = $('#home').value;
+  render();
+}
+$('#f').addEventListener('input', readForm);
+$('#f').addEventListener('submit', e => e.preventDefault());
+$('#ls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.ls = b.dataset.v; toForm(); render(); });
+$('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.mode = b.dataset.v; toForm(); render(); });
+$('#pick').addEventListener('change', e => select(byId(e.target.value)));
+$('#q').addEventListener('input', () => render());
+$('#reg').addEventListener('change', () => render());
+$('#tbl thead').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; if (sortK === b.dataset.s) sortDir = -sortDir; else { sortK = b.dataset.s; sortDir = 1; } render(); });
+$('#tbl tbody').addEventListener('click', e => {
+  const ck = e.target.closest('input[data-cc]');
+  if (ck) { ck.checked ? multi.add(ck.dataset.cc) : multi.delete(ck.dataset.cc); render(); return; }
+  const tr = e.target.closest('tr[data-id]'); if (tr) select(byId(tr.dataset.id), true);
+});
+$('#tbl tbody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-id]')) select(byId(e.target.dataset.id), true); });
+$('#avggo').addEventListener('click', () => { if (multi.size >= 2) select(multiPlace([...multi]), true); });
+$('#avgclr').addEventListener('click', () => { multi.clear(); render(); });
+$('#clist').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) select(byId(b.dataset.id) || null); });
+
+const tip = $('#tip'), mapEl = $('#map');
+$('#dots').addEventListener('pointermove', e => {
+  const t = e.target.closest('circle'); if (!t) { tip.style.display = 'none'; return; }
+  const v = cities.find(o => o.id === t.dataset.id), y = parseFloat(t.dataset.y), r = mapEl.getBoundingClientRect();
+  tip.textContent = `${v.name}, ${C[v.cc].name}: ${yfmt(y)}${isFinite(y) && y < 100 ? ' years' : ''}`;
+  tip.style.display = 'block';
+  tip.style.left = Math.min(r.width - 90, Math.max(90, e.clientX - r.left)) + 'px'; tip.style.top = (e.clientY - r.top) + 'px';
+});
+$('#dots').addEventListener('pointerleave', () => tip.style.display = 'none');
+$('#dots').addEventListener('click', e => { const t = e.target.closest('circle'); if (t) select(byId(t.dataset.id)); });
+$('#land').addEventListener('click', e => {
+  const p = e.target.closest('path[data-n]'); if (!p) return;
+  const c = Object.values(C).find(c => c.num === p.dataset.n); if (c) select(c.cities.length > 1 ? countryPlace(c.cc) : cityPlace(c.cities[0]));
+});
+window.addEventListener('hashchange', () => { const p = byId(location.hash.slice(1)); if (p && p.id !== sel.id) select(p); });
+
+$('#copy').addEventListener('click', async () => {
+  const F = fin(), c = cost(sel), y = years(F.B, c.total, F);
+  const txt = `${sel.name}: ${usd(c.total)} a month (${S.ls}, ${c.n === 1 ? 'one person' : c.n + ' people'}). With ${usd(F.B)} saved at age ${F.age}, ${num(S.ret,6)}% returns and ${num(S.inf,3)}% inflation, the money lasts ${isFinite(y) ? 'about ' + yfmt(y) + ' years, to age ' + Math.floor(F.age + y) : 'indefinitely'}. ` +
+    `Needed through age ${num(S.to,90)}: ${usdK(need(c.total, F))}.\n` + c.items.map(([l,v]) => `${l}: ${usd(v)}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); $('#copymsg').textContent = 'Summary copied.'; }
+  catch(e) { const o = $('#copyout'); o.value = txt; o.style.display = 'block'; o.select(); $('#copymsg').textContent = 'Copy the text below.'; }
+});
+
+toForm();
+select(byId(location.hash.slice(1)) || byId(S.sel) || byId('lisbon'));
+}
+</script>
+</body>
+</html>
