@@ -1,6 +1,6 @@
 # Paper watcher: pre-match favourites at 95-97c
 
-_Updated 2026-12-18 11:14 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
+_Updated 2026-12-18 16:50 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@ _Updated 2026-12-18 11:14 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 m
 | Paper P&L | **$62.83** on $1,925.60 staked (+3.26%) |
 | P&L per contract | +3.15c (backtest: about +2c) |
 | Median size offered at the ask | 690 contracts |
-| Pre-match favourite snapshots (>=80c) logged | 88 |
+| Pre-match favourite snapshots (>=80c) logged | 90 |
 
 ## Recent entries
 
