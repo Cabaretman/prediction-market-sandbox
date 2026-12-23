@@ -1,14 +1,14 @@
 # Paper watcher: pre-match favourites at 95-97c
 
-_Updated 2026-12-23 09:13 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
+_Updated 2026-12-23 16:44 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
 
 | | |
 |---|---|
-| Entries logged | 13 (2 open) |
-| Settled | 11: **11 won / 0 lost** |
+| Entries logged | 13 (1 open) |
+| Settled | 12: **12 won / 0 lost** |
 | Win rate vs avg price | 100.0% vs 96.5% |
-| Paper P&L | **$62.83** on $1,925.60 staked (+3.26%) |
-| P&L per contract | +3.15c (backtest: about +2c) |
+| Paper P&L | **$70.59** on $2,125.28 staked (+3.32%) |
+| P&L per contract | +3.21c (backtest: about +2c) |
 | Median size offered at the ask | 793 contracts |
 | Pre-match favourite snapshots (>=80c) logged | 106 |
 
@@ -17,7 +17,7 @@ _Updated 2026-12-23 09:13 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 m
 | time (UTC) | match | player | ask | size at ask | contracts | result | P&L |
 |---|---|---|---|---|---|---|---|
 | 12-23 09:13 | KXITFWMATCH-26DEC23COLTIA | Jialin Tian | 0.97 | 4,245 | 206 | open |  |
-| 12-23 09:13 | KXITFWMATCH-26DEC23IVASEM | Gala Ivanovic | 0.96 | 1,038 | 208 | open |  |
+| 12-23 09:13 | KXITFWMATCH-26DEC23IVASEM | Gala Ivanovic | 0.96 | 1,038 | 208 | won | $7.76 |
 | 12-16 15:54 | KXITFWMATCH-26DEC16NIEFUX | Jule Niemeier | 0.96 | 565 | 208 | won | $7.76 |
 | 12-15 10:54 | KXITFMATCH-26DEC15OUEBER | Tomasz Berkieta | 0.97 | 2,140 | 206 | won | $5.76 |
 | 12-09 14:30 | KXITFMATCH-26DEC09LOPTRU | Noah Lopez | 0.97 | 690 | 206 | won | $5.76 |
