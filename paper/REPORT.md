@@ -1,21 +1,22 @@
 # Paper watcher: pre-match favourites at 95-97c
 
-_Updated 2026-12-31 03:50 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
+_Updated 2026-12-31 11:44 UTC._ Rule: favourite mid 95-97c, spread <= 3c, 5-60 min before the official start, match not started; paper-buy at the real ask, up to $200 or the size offered at the ask.
 
 | | |
 |---|---|
-| Entries logged | 15 (1 open) |
+| Entries logged | 16 (2 open) |
 | Settled | 14: **14 won / 0 lost** |
 | Win rate vs avg price | 100.0% vs 96.6% |
 | Paper P&L | **$82.11** on $2,524.92 staked (+3.25%) |
 | P&L per contract | +3.14c (backtest: about +2c) |
 | Median size offered at the ask | 1,015 contracts |
-| Pre-match favourite snapshots (>=80c) logged | 124 |
+| Pre-match favourite snapshots (>=80c) logged | 125 |
 
 ## Recent entries
 
 | time (UTC) | match | player | ask | size at ask | contracts | result | P&L |
 |---|---|---|---|---|---|---|---|
+| 12-31 11:44 | KXITFMATCH-26DEC31KOPKHO | Sandro Kopp | 0.97 | 156 | 155 | open |  |
 | 12-30 10:28 | KXITFMATCH-26DEC30ANDGUA | Adrian Andreev | 0.97 | 4,544 | 206 | void | $0.00 |
 | 12-30 10:28 | KXITFMATCH-26DEC30GUEBEN | Karim Bennani | 0.97 | 4,507 | 206 | won | $5.76 |
 | 12-23 09:13 | KXITFWMATCH-26DEC23COLTIA | Jialin Tian | 0.97 | 4,245 | 206 | won | $5.76 |
